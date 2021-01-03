@@ -17,7 +17,7 @@ public class AccountTypeController {
 	@Autowired
 	AccountTypeService accountTypeService;
 	@RequestMapping("accountType")
-	public ResponseEntity<?> userLogin() {
+	public ResponseEntity<?> userAccount() {
 		try {
 			//TODO validation has to add for client request
 			List<AccountType> account = accountTypeService.insertAccountType();
