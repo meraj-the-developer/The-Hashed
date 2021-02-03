@@ -35,7 +35,7 @@ public class ProductController {
 	}
 	
 	@RequestMapping("productsByCollection")
-	public ResponseEntity<?> allProductByCollection(@RequestParam String productName) {
+	public ResponseEntity<?> allProductByCollection(@RequestParam String collectionName) {
 		try {
 			List<Product> product = productService.getAllProductByCollection(productName);
 			if(product == null) {
