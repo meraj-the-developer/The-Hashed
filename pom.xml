@@ -44,8 +44,6 @@
 			<groupId>org.thymeleaf.extras</groupId>
 			<artifactId>thymeleaf-extras-springsecurity5</artifactId>
 		</dependency>
-		
-
         <!-- PostgreSQL -->
         <dependency>
             <groupId>org.postgresql</groupId>
@@ -86,6 +84,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
+		</dependency>
+		<dependency>
+   		 	<groupId>com.vladmihalcea</groupId>
+    	 	<artifactId>hibernate-types-5</artifactId>
+    		<version>1.2.0</version>
 		</dependency>
 	</dependencies>
 
