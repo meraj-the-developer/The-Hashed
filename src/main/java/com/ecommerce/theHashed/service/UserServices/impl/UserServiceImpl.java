@@ -146,4 +146,17 @@ public class UserServiceImpl implements UserService {
 		}
 		
 	}
+
+	@Override
+	public CustomerAccount customerAccount(String id) throws Exception {
+		Optional<CustomerAccount> customerAccountbyId = userRepo.findById(id);
+		
+		if(customerAccountbyId.isPresent()) {
+			return customerAccountbyId.get();		
+		}
+		else {
+			throw new Exception("User not found.");
+		}
+		
+	}
 }

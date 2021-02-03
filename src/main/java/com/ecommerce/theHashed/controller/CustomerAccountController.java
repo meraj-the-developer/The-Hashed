@@ -46,6 +46,17 @@ public class CustomerAccountController {
 		}
 	}
 	
+	@RequestMapping("account")
+	public ResponseEntity<?> userAccount() {
+		try {
+			UserPrincipal authentication = (UserPrincipal)SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+			CustomerAccount user = userservice.customerAccount(authentication.getId());
+			return  ResponseEntity.ok(user);
+		}catch(Exception e ) {
+			return ResponseEntity.badRequest().body(new ApiResponse(e.getMessage(), ""));
+		}
+	}
+	
 	
 	
 }

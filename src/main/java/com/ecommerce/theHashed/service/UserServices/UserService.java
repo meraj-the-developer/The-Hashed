@@ -12,5 +12,6 @@ public interface UserService {
 	CustomerAccount getUserDetailById(String string) throws Exception;
 	CustomerAccount signUpUser(HashMap<String,String> signupRequest) throws Exception;
 	CustomerAccount updateCustomerAccountSummary(HashMap<String, String> summaryRequest, String id) throws Exception;
+	CustomerAccount customerAccount(String id) throws Exception;
 
 }
