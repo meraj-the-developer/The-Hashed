@@ -73,9 +73,11 @@ public class CustomerAddress implements Serializable {
 	@Column(name="zip_code")
 	private Integer zipCode;
 
-	@ManyToOne
-	@JoinColumn(name="address_type")
-	private AddressType addressType;
+	@Column(name = "isShippingAddress")
+	private Boolean isShippingAddress;
+	
+	@Column(name = "isBillingAddress")
+	private Boolean isBillingAddress;
 
 	@ManyToOne
 	@JoinColumn(name="created_by")
@@ -200,12 +202,20 @@ public class CustomerAddress implements Serializable {
 		this.zipCode = zipCode;
 	}
 
-	public AddressType getAddressType() {
-		return addressType;
+	public Boolean getIsShippingAddress() {
+		return isShippingAddress;
 	}
 
-	public void setAddressType(AddressType addressType) {
-		this.addressType = addressType;
+	public void setIsShippingAddress(Boolean isShippingAddress) {
+		this.isShippingAddress = isShippingAddress;
+	}
+
+	public Boolean getIsBillingAddress() {
+		return isBillingAddress;
+	}
+
+	public void setIsBillingAddress(Boolean isBillingAddress) {
+		this.isBillingAddress = isBillingAddress;
 	}
 
 	public CustomerAccount getCreatedBy() {

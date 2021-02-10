@@ -73,6 +73,16 @@ public class CustomerAddressServiceImpl implements CustomerAddressService {
 		customerAddres.setRegion(customerAddress.getRegion());
 		if(customerAddress.getZipCode() != null)
 		customerAddres.setZipCode(customerAddress.getZipCode());
+		if(customerAddress.getIsBillingAddress() != null) {
+			customerAddres.setIsBillingAddress(customerAddress.getIsBillingAddress());
+		} else {
+			customerAddres.setIsBillingAddress(false);
+		}
+		if(customerAddress.getIsShippingAddress() != null) {
+			customerAddres.setIsShippingAddress(customerAddress.getIsShippingAddress());
+		} else {
+			customerAddres.setIsShippingAddress(false);
+		}
 		customerAddressRepository.save(customerAddres);
 		return customerAddres;
 	}
@@ -116,6 +126,16 @@ public class CustomerAddressServiceImpl implements CustomerAddressService {
 			customerAddres.setRegion(customerAddress.getRegion());
 			if(customerAddress.getZipCode() != null)
 			customerAddres.setZipCode(customerAddress.getZipCode());
+			if(customerAddress.getIsBillingAddress() != null) {
+				customerAddres.setIsBillingAddress(customerAddress.getIsBillingAddress());
+			} else {
+				customerAddres.setIsBillingAddress(false);
+			}
+			if(customerAddress.getIsShippingAddress() != null) {
+				customerAddres.setIsShippingAddress(customerAddress.getIsShippingAddress());
+			} else {
+				customerAddres.setIsShippingAddress(false);
+			}
 			customerAddressRepository.save(customerAddres);
 			return customerAddres;
 			

@@ -33,8 +33,10 @@ public class CustomerAddressPojo implements Serializable {
 
 	private Integer zipCode;
 
-	private String addressType;
+	private Boolean isShippingAddress;
 
+	private Boolean isBillingAddress;
+	
 	private String createdBy;
 
 	private String customerAccount;
@@ -147,12 +149,20 @@ public class CustomerAddressPojo implements Serializable {
 		this.zipCode = zipCode;
 	}
 
-	public String getAddressType() {
-		return addressType;
+	public Boolean getIsShippingAddress() {
+		return isShippingAddress;
 	}
 
-	public void setAddressType(String addressType) {
-		this.addressType = addressType;
+	public void setIsShippingAddress(Boolean isShippingAddress) {
+		this.isShippingAddress = isShippingAddress;
+	}
+
+	public Boolean getIsBillingAddress() {
+		return isBillingAddress;
+	}
+
+	public void setIsBillingAddress(Boolean isBillingAddress) {
+		this.isBillingAddress = isBillingAddress;
 	}
 
 	public String getCreatedBy() {
