@@ -41,6 +41,8 @@ public class Collection implements Serializable {
 	private String description;
 
 	private String name;
+	
+	private String subcollection;
 
 	@Column(name="updated_at")
 	private Timestamp updatedAt;
@@ -83,11 +85,19 @@ public class Collection implements Serializable {
 	}
 
 	public String getName() {
-		return this.name;
+		return name;
 	}
 
 	public void setName(String name) {
 		this.name = name;
+	}
+
+	public String getSubcollection() {
+		return subcollection;
+	}
+
+	public void setSubcollection(String subcollection) {
+		this.subcollection = subcollection;
 	}
 
 	public Timestamp getUpdatedAt() {
@@ -98,20 +108,20 @@ public class Collection implements Serializable {
 		this.updatedAt = updatedAt;
 	}
 
-	public CustomerAccount getCustomerAccount1() {
-		return this.createdBy;
+	public CustomerAccount getCreatedBy() {
+		return createdBy;
 	}
 
-	public void setCustomerAccount1(CustomerAccount customerAccount1) {
-		this.createdBy = customerAccount1;
+	public void setCreatedBy(CustomerAccount createdBy) {
+		this.createdBy = createdBy;
 	}
 
-	public CustomerAccount getCustomerAccount2() {
-		return this.updatedBy;
+	public CustomerAccount getUpdatedBy() {
+		return updatedBy;
 	}
 
-	public void setCustomerAccount2(CustomerAccount customerAccount2) {
-		this.updatedBy = customerAccount2;
+	public void setUpdatedBy(CustomerAccount updatedBy) {
+		this.updatedBy = updatedBy;
 	}
 
 }

@@ -2,13 +2,6 @@ package com.ecommerce.theHashed.pojo;
 
 import java.io.Serializable;
 
-import java.util.Date;
-
-
-/**
- * The persistent class for the customer_cards database table.
- * 
- */
 public class CustomerCardPojo implements Serializable {
 	private static final long serialVersionUID = 1L;
 

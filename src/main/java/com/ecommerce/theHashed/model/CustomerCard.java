@@ -39,7 +39,7 @@ public class CustomerCard implements Serializable {
 	private String bankName;
 
 	@Column(name="card_no")
-	private Long cardNo;
+	private String cardNo;
 
 	@Column(name="created_at")
 	private Timestamp createdAt;
@@ -104,11 +104,11 @@ public class CustomerCard implements Serializable {
 		this.bankName = bankName;
 	}
 
-	public Long getCardNo() {
+	public String getCardNo() {
 		return this.cardNo;
 	}
 
-	public void setCardNo(Long cardNo) {
+	public void setCardNo(String cardNo) {
 		this.cardNo = cardNo;
 	}
 

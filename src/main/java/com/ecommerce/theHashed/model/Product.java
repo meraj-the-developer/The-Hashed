@@ -75,22 +75,22 @@ public class Product implements Serializable {
 	//bi-directional many-to-one association to CustomerAccount
 	@ManyToOne
 	@JoinColumn(name="created_by")
-	private CustomerAccount customerAccount1;
+	private CustomerAccount createdBy;
 
 	//bi-directional many-to-one association to CustomerAccount
 	@ManyToOne
 	@JoinColumn(name="updated_by")
-	private CustomerAccount customerAccount2;
+	private CustomerAccount updatedBy;
 
 	//bi-directional many-to-one association to Media
 	@ManyToOne
 	@JoinColumn(name="main_media")
-	private Media media1;
+	private Media mainMedia;
 
 	//bi-directional many-to-one association to Media
 	@ManyToOne
 	@JoinColumn(name="media_item")
-	private Media media2;
+	private Media mediaItem;
 
 	public Product() {
 	}
@@ -191,36 +191,35 @@ public class Product implements Serializable {
 		this.collection = collection;
 	}
 
-	public CustomerAccount getCustomerAccount1() {
-		return this.customerAccount1;
+	public CustomerAccount getCreatedBy() {
+		return createdBy;
 	}
 
-	public void setCustomerAccount1(CustomerAccount customerAccount1) {
-		this.customerAccount1 = customerAccount1;
+	public void setCreatedBy(CustomerAccount createdBy) {
+		this.createdBy = createdBy;
 	}
 
-	public CustomerAccount getCustomerAccount2() {
-		return this.customerAccount2;
+	public CustomerAccount getUpdatedBy() {
+		return updatedBy;
 	}
 
-	public void setCustomerAccount2(CustomerAccount customerAccount2) {
-		this.customerAccount2 = customerAccount2;
+	public void setUpdatedBy(CustomerAccount updatedBy) {
+		this.updatedBy = updatedBy;
 	}
 
-	public Media getMedia1() {
-		return this.media1;
+	public Media getMainMedia() {
+		return mainMedia;
 	}
 
-	public void setMedia1(Media media1) {
-		this.media1 = media1;
+	public void setMainMedia(Media mainMedia) {
+		this.mainMedia = mainMedia;
 	}
 
-	public Media getMedia2() {
-		return this.media2;
+	public Media getMediaItem() {
+		return mediaItem;
 	}
 
-	public void setMedia2(Media media2) {
-		this.media2 = media2;
+	public void setMediaItem(Media mediaItem) {
+		this.mediaItem = mediaItem;
 	}
-
 }

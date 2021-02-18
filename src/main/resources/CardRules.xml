@@ -1,0 +1,43 @@
+<CardRules>
+	
+    <Card name="Visa" type="Credit" typeCode="1">
+        <Rule>
+            <Length>13</Length>						
+			<Length>14</Length>
+			<Length>15</Length>
+			<Length>16</Length>
+			<Length>17</Length>
+			<Length>18</Length>
+            <Length>19</Length>
+        </Rule>
+        <Rule>
+            <BinRange> <MinValue>405501</MinValue><MaxValue>405504</MaxValue> </BinRange>
+			<BinRange> <MinValue>405550</MinValue><MaxValue>405554</MaxValue> </BinRange>
+			<BinRange> <MinValue>415928</MinValue><MaxValue>415928</MaxValue> </BinRange>
+			<BinRange> <MinValue>424604</MinValue><MaxValue>424605</MaxValue> </BinRange>
+			<BinRange> <MinValue>427533</MinValue><MaxValue>427533</MaxValue> </BinRange>
+			<BinRange> <MinValue>428800</MinValue><MaxValue>428899</MaxValue> </BinRange>
+			<BinRange> <MinValue>443085</MinValue><MaxValue>443085</MaxValue> </BinRange>
+			<BinRange> <MinValue>448400</MinValue><MaxValue>448699</MaxValue> </BinRange>			
+			<BinRange> <MinValue>471600</MinValue><MaxValue>471699</MaxValue> </BinRange>						
+        </Rule>
+    </Card>
+	<Card name="Visa" type="Credit" typeCode="1">
+        <Rule>
+            <Length>13</Length>			
+			<Length>16</Length>            
+        </Rule>
+        <Rule>            
+			<BinRange> <MinValue>471500</MinValue><MaxValue>471599</MaxValue> </BinRange>
+        </Rule>
+    </Card>	
+	<Card name="Visa" type="Credit" typeCode="1">
+        <Rule>
+            <Length>16</Length>						            
+        </Rule>
+        <Rule>            
+			<Mask>70</Mask>
+			<Mask>71</Mask>			
+        </Rule>
+    </Card>
+</CardRules>    

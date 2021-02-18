@@ -1,9 +1,9 @@
 package com.ecommerce.theHashed.model;
 
 import java.io.Serializable;
+
 import javax.persistence.*;
 import java.sql.Timestamp;
-import java.util.List;
 
 
 /**
@@ -50,14 +50,6 @@ public class Media implements Serializable {
 
 	@Column(name="updated_by")
 	private Integer updatedBy;
-
-	//bi-directional many-to-one association to Product
-	@OneToMany(mappedBy="media1")
-	private List<Product> products1;
-
-	//bi-directional many-to-one association to Product
-	@OneToMany(mappedBy="media2")
-	private List<Product> products2;
 
 	public Media() {
 	}
@@ -116,50 +108,6 @@ public class Media implements Serializable {
 
 	public void setUpdatedBy(Integer updatedBy) {
 		this.updatedBy = updatedBy;
-	}
-
-	public List<Product> getProducts1() {
-		return this.products1;
-	}
-
-	public void setProducts1(List<Product> products1) {
-		this.products1 = products1;
-	}
-
-	public Product addProducts1(Product products1) {
-		getProducts1().add(products1);
-		products1.setMedia1(this);
-
-		return products1;
-	}
-
-	public Product removeProducts1(Product products1) {
-		getProducts1().remove(products1);
-		products1.setMedia1(null);
-
-		return products1;
-	}
-
-	public List<Product> getProducts2() {
-		return this.products2;
-	}
-
-	public void setProducts2(List<Product> products2) {
-		this.products2 = products2;
-	}
-
-	public Product addProducts2(Product products2) {
-		getProducts2().add(products2);
-		products2.setMedia2(this);
-
-		return products2;
-	}
-
-	public Product removeProducts2(Product products2) {
-		getProducts2().remove(products2);
-		products2.setMedia2(null);
-
-		return products2;
 	}
 
 }

@@ -12,5 +12,7 @@ public interface ProductRepository extends JpaRepository<Product, String> {
 
 	List<Product> findByCollection_Name(String collectionName);
 
+	List<Product> findFirst4ByOrderByCreatedAtDesc();
+
 
 }

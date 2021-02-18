@@ -4,6 +4,7 @@ import java.sql.Timestamp;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,7 +37,7 @@ public class CustomerCardServiceImpl implements CustomerCardService {
 	@Override
 	public CustomerCard addCustomerCard(CustomerCardPojo customerCardPojo, String userId) throws Exception {
 		
-		Optional<CustomerCard> customerCardByCardId = customerCardRepository.findByCardNo(customerCardPojo.getCardNo());
+		Optional<CustomerCard> customerCardByCardId = customerCardRepository.findByCardNo(customerCardPojo.getCardNo().toString());
 		if(customerCardByCardId.isPresent()) {
 			throw new Exception("Card already added");
 		} 
@@ -45,7 +46,7 @@ public class CustomerCardServiceImpl implements CustomerCardService {
 		customerCard.setId(uniqueID);
 		if(customerCardPojo.getBankName() != null)
 		customerCard.setBankName(customerCardPojo.getBankName());
-		customerCard.setCardNo(customerCardPojo.getCardNo());
+		customerCard.setCardNo(customerCardPojo.getCardNo().toString());
 		customerCard.setCreatedAt(new Timestamp(System.currentTimeMillis()));
 		Optional<CustomerAccount> customerAccountbyId = userRepo.findById(userId);
 		if(customerAccountbyId.isPresent()) {
@@ -54,7 +55,6 @@ public class CustomerCardServiceImpl implements CustomerCardService {
 		} else {
 			throw new Exception("User Not found..");
 		}
-		customerCard.setCustomerAddress(customerAddressService.addCustomerAccountSummary(customerCardPojo.getCustomerAddressPojo(), userId));
 		customerCard.setCustomerName(customerCardPojo.getCustomerName());
 		customerCard.setCvv(customerCardPojo.getCvv());
 		
@@ -63,11 +63,21 @@ public class CustomerCardServiceImpl implements CustomerCardService {
 		} else {
 			throw new Exception("Card Expired");
 		}
-		if(customerCardPojo.getIsdefault() != null) { 
-		customerCard.setIsdefault(customerCardPojo.getIsdefault());
+		List<CustomerCard> listOfCustomerCard = customerCardRepository.findByCustomerAccount_Id(userId);	
+		if(listOfCustomerCard.isEmpty()) {
+			customerCard.setIsdefault(true);
+			customerCardPojo.getCustomerAddressPojo().setIsDefault(true);
+		} else if(customerCardPojo.getIsdefault() != null) {
+			if(customerCardPojo.getIsdefault() == true) {
+				customerCardRepository.updateCustomerIsDefault(false, userId);
+				customerCardPojo.getCustomerAddressPojo().setIsDefault(true);
+			}
+			customerCard.setIsdefault(customerCardPojo.getIsdefault());
 		} else {
-		customerCard.setIsdefault(false);
+			customerCard.setIsdefault(false);	
 		}
+		customerCardPojo.getCustomerAddressPojo().setIsBillingAddress(true);
+		customerCard.setCustomerAddress(customerAddressService.addCustomerAccountSummary(customerCardPojo.getCustomerAddressPojo(), userId));
 		if(customerCardPojo.getIsVerified() != null) { 
 		customerCard.setIsVerified(customerCardPojo.getIsVerified());
 		} else {
@@ -97,11 +107,15 @@ public class CustomerCardServiceImpl implements CustomerCardService {
 
 	@Override
 	public List<CustomerCard> customerCard(String userId) {
-		return customerCardRepository.findByCustomerAccount_Id(userId);
+		
+		
+		List<CustomerCard> listofCard = customerCardRepository.findByCustomerAccount_Id(userId);
+		return listofCard.stream().map((card) -> { card.setCardNo(card.getCardNo().replaceAll("\\d(?=\\d{4})", "*"));
+		return card;
+		}).collect(Collectors.toList());
 	}
 	
 	boolean validateCardExpiryDate(String expiryDate) {
 		 return expiryDate.matches("(?:0[1-9]|1[0-2])/[0-9]{2}");
 	}
-
 }

@@ -4,7 +4,6 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -44,7 +43,8 @@ public class ProductServiceImpl implements ProductService {
 		String C_uniqueID = UUID.randomUUID().toString();
 		c.setCreatedAt(new Timestamp(System.currentTimeMillis()));
 		c.setDescription("MEN Collections");
-		c.setName("MEN");
+		c.setName("Men");
+		c.setSubcollection("Men Jeans");
 		c.setId(C_uniqueID);
 		String P_uniqueID = UUID.randomUUID().toString();
 		p.setCollection(collectionRepo.save(c));
@@ -78,7 +78,14 @@ public class ProductServiceImpl implements ProductService {
 		Product p2 = new Product();
 		
 		String P_uniqueID2 = UUID.randomUUID().toString();
-		p2.setCollection(c);
+		Collection c2 = new Collection();
+		String C_uniqueID3 = UUID.randomUUID().toString();
+		c2.setCreatedAt(new Timestamp(System.currentTimeMillis()));
+		c2.setDescription("MEN Collections");
+		c2.setName("Men");
+		c2.setSubcollection("Men Shirt");
+		c2.setId(C_uniqueID3);
+		p2.setCollection(collectionRepo.save(c2));
 		p2.setCreatedAt(new Timestamp(System.currentTimeMillis()));
 		p2.setDescription("Gap Mens Shirt");
 		p2.setDiscount(20);
@@ -111,7 +118,8 @@ public class ProductServiceImpl implements ProductService {
 		String C_uniqueID1 = UUID.randomUUID().toString();
 		c1.setCreatedAt(new Timestamp(System.currentTimeMillis()));
 		c1.setDescription("BAG Collections");
-		c1.setName("BAG");
+		c1.setName("Bag");
+		c1.setSubcollection("Women Bag");
 		c1.setId(C_uniqueID1);
 		String P_uniqueID1 = UUID.randomUUID().toString();
 		p1.setCollection(collectionRepo.save(c1));
@@ -147,8 +155,9 @@ public class ProductServiceImpl implements ProductService {
 		Collection c11 = new Collection();
 		String C_uniqueID11 = UUID.randomUUID().toString();
 		c11.setCreatedAt(new Timestamp(System.currentTimeMillis()));
-		c11.setDescription("WOMEN Collections");
-		c11.setName("WOMEN");
+		c11.setDescription("Women Collections");
+		c11.setName("Women");
+		c11.setSubcollection("Women Jeans");
 		c11.setId(C_uniqueID11);
 		String P_uniqueID11 = UUID.randomUUID().toString();
 		p11.setCollection(collectionRepo.save(c11));
