@@ -191,4 +191,10 @@ public class ProductServiceImpl implements ProductService {
 		return listofProduct;
 	}
 
+	@Override
+	public List<Product> getAllProductBySubCollection(String subCollectionName) {
+		
+		return productRepo.findByCollection_Subcollection(subCollectionName);
+	}
+
 }

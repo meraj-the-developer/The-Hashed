@@ -48,6 +48,20 @@ public class ProductController {
 		}
 	}
 	
+	@RequestMapping("productsBySubCollection")
+	public ResponseEntity<?> allProductBySubCollection(@RequestParam String subCollectionName) {
+		try {
+			List<Product> product = productService.getAllProductBySubCollection(subCollectionName);
+			if(product == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Products not found");
+			} else {
+			return  ResponseEntity.ok(product);
+			}
+		}catch(Exception e ) {
+			return ResponseEntity.badRequest().body(new ApiResponse(e.getMessage(), ""));
+		}
+	}
+	
 	@RequestMapping("addProducts")
 	public ResponseEntity<?> addProduct() {
 		try {

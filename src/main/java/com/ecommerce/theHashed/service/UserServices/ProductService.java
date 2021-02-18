@@ -10,8 +10,10 @@ public interface ProductService {
 
 	List<Product> getAllProduct();
 
-	List<Product> getAllProductByCollection(String productName);
+	List<Product> getAllProductByCollection(String collectionName);
 
 	List<Product> getAddProduct() throws SQLException;
+
+	List<Product> getAllProductBySubCollection(String subCollectionName);
 
 }
