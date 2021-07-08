@@ -28,9 +28,7 @@ public class CustomerAccountController {
 		UserPrincipal authentication = (UserPrincipal)SecurityContextHolder.getContext()
 			    .getAuthentication().getPrincipal();
 
-			//UserPrincipal userDetail = (UserPrincipal) authentication.getPrincipal();
 			String u =  authentication.getId();
-			
 			return u;
 			
 	}

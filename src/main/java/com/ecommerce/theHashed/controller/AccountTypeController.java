@@ -19,7 +19,6 @@ public class AccountTypeController {
 	@RequestMapping("accountType")
 	public ResponseEntity<?> userAccount() {
 		try {
-			//TODO validation has to add for client request
 			List<AccountType> account = accountTypeService.insertAccountType();
 			return  ResponseEntity.ok(account);
 		}catch(Exception e ) {

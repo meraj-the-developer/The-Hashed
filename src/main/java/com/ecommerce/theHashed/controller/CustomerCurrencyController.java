@@ -19,7 +19,6 @@ public class CustomerCurrencyController {
 	@RequestMapping("customerCurrency")
 	public ResponseEntity<?> userCurrency() {
 		try {
-			//TODO validation has to add for client request
 			List<CustomerCurrency> account = customerCurrencyService.insertCustomerCurrency();
 			return  ResponseEntity.ok(account);
 		}catch(Exception e ) {
