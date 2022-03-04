@@ -19,6 +19,7 @@ import com.ecommerce.theHashed.pojo.CartDetailPojo;
 import com.ecommerce.theHashed.service.UserServices.CartDetailsService;
 
 @RestController
+@CrossOrigin
 @RequestMapping("hashedApi")
 public class CartDetailsController {
 
@@ -49,7 +50,7 @@ public class CartDetailsController {
 		}
 	}
 	
-	@CrossOrigin(origins = "https://thehashedbackend.herokuapp.com")
+	//@CrossOrigin(origins = "https://thehashedbackend.herokuapp.com")
 	@RequestMapping("deleteCart")
 	public ResponseEntity<?> deleteCart(@RequestParam String cartId) {
 		try {

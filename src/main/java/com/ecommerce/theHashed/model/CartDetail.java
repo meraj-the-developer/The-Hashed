@@ -51,7 +51,8 @@ public class CartDetail implements Serializable {
 	
 	private Integer quantity;
 	
-	private Integer price;
+	@Column(name="total_product_cost")
+	private Double totalProductCost;
 
 	@Column(name="updated_at")
 	private Timestamp updatedAt;
@@ -128,12 +129,12 @@ public class CartDetail implements Serializable {
 		this.quantity = quantity;
 	}
 
-	public Integer getPrice() {
-		return price;
+	public Double getPrice() {
+		return totalProductCost;
 	}
 
-	public void setPrice(Integer price) {
-		this.price = price;
+	public void setPrice(Double totalProductCost) {
+		this.totalProductCost = totalProductCost;
 	}
 
 	public Timestamp getUpdatedAt() {

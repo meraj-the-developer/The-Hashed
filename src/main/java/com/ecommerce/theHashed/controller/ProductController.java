@@ -1,6 +1,7 @@
 package com.ecommerce.theHashed.controller;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -26,6 +27,34 @@ public class ProductController {
 			List<Product> product = productService.getAllProduct();
 			if(product == null) {
 				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Products not found");
+			} else {
+			return  ResponseEntity.ok(product);
+			}
+		}catch(Exception e ) {
+			return ResponseEntity.badRequest().body(new ApiResponse(e.getMessage(), ""));
+		}
+	}
+	
+	@RequestMapping("productById")
+	public ResponseEntity<?> productById(@RequestParam String id) {
+		try {
+			Optional<Product> product = productService.productById(id);
+			if(product == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Product not found");
+			} else {
+			return  ResponseEntity.ok(product.get());
+			}
+		}catch(Exception e ) {
+			return ResponseEntity.badRequest().body(new ApiResponse(e.getMessage(), ""));
+		}
+	}
+	
+	@RequestMapping("productByBrand")
+	public ResponseEntity<?> productByBrand(@RequestParam String brand) {
+		try {
+			List<Product> product = productService.productByBrand(brand);
+			if(product == null) {
+				return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Products not found by Brand");
 			} else {
 			return  ResponseEntity.ok(product);
 			}

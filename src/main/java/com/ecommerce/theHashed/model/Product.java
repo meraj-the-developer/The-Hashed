@@ -50,8 +50,12 @@ public class Product implements Serializable {
 	private Integer discount;
 
 	private String name;
+	
+	private String brand;
+	
+	private String fabric;
 
-	private Integer price;
+	private Double price;
 
 	@Column(name="products_status")
 	private String productsStatus;
@@ -135,11 +139,27 @@ public class Product implements Serializable {
 		this.name = name;
 	}
 
-	public Integer getPrice() {
+	public String getBrand() {
+		return brand;
+	}
+
+	public void setBrand(String brand) {
+		this.brand = brand;
+	}
+
+	public String getFabric() {
+		return fabric;
+	}
+
+	public void setFabric(String fabric) {
+		this.fabric = fabric;
+	}
+
+	public Double getPrice() {
 		return this.price;
 	}
 
-	public void setPrice(Integer price) {
+	public void setPrice(Double price) {
 		this.price = price;
 	}
 

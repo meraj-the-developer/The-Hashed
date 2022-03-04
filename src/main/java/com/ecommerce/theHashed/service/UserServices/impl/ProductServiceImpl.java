@@ -3,6 +3,7 @@ package com.ecommerce.theHashed.service.UserServices.impl;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -53,7 +54,7 @@ public class ProductServiceImpl implements ProductService {
 		p.setDiscount(20);
 		p.setId(P_uniqueID);
 		p.setName("Pepe Jeans");
-		p.setPrice(1500);
+		p.setPrice(1500.0);
 		p.setProductsStatus("Available");
 		p.setQuantity(15);
 		p.setWeight(45);
@@ -91,7 +92,7 @@ public class ProductServiceImpl implements ProductService {
 		p2.setDiscount(20);
 		p2.setId(P_uniqueID2);
 		p2.setName("Gap Shirt");
-		p2.setPrice(1500);
+		p2.setPrice(1500.0);
 		p2.setProductsStatus("Available");
 		p2.setQuantity(15);
 		p2.setWeight(45);
@@ -128,7 +129,7 @@ public class ProductServiceImpl implements ProductService {
 		p1.setDiscount(20);
 		p1.setId(P_uniqueID1);
 		p1.setName("Pepe BAG");
-		p1.setPrice(2000);
+		p1.setPrice(1500.0);
 		p1.setProductsStatus("Available");
 		p1.setQuantity(15);
 		p1.setWeight(45);
@@ -166,7 +167,7 @@ public class ProductServiceImpl implements ProductService {
 		p11.setDiscount(20);
 		p11.setId(P_uniqueID11);
 		p11.setName("Gay Jeans");
-		p11.setPrice(3000);
+		p11.setPrice(3000.0);
 		p11.setProductsStatus("Available");
 		p11.setQuantity(15);
 		p11.setWeight(45);
@@ -195,6 +196,16 @@ public class ProductServiceImpl implements ProductService {
 	public List<Product> getAllProductBySubCollection(String subCollectionName) {
 		
 		return productRepo.findByCollection_Subcollection(subCollectionName);
+	}
+
+	@Override
+	public Optional<Product> productById(String id) {
+		return productRepo.findById(id);
+	}
+
+	@Override
+	public List<Product> productByBrand(String brand) {
+		return productRepo.findByBrand(brand);
 	}
 
 }

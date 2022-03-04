@@ -16,5 +16,6 @@ public interface ProductRepository extends JpaRepository<Product, String> {
 
 	List<Product> findByCollection_Subcollection(String subCollectionName);
 
+	List<Product> findByBrand(String brand);
 
 }
