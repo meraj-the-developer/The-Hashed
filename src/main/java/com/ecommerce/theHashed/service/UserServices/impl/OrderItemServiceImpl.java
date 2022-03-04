@@ -55,6 +55,9 @@ public class OrderItemServiceImpl implements OrderItemService {
 		Optional<OrderItem> opOrderItem = orderItemRepository.findByCustomerAccount_Id(userId);
 		if (opOrderItem.isPresent()) {
 			List<CartDetail> listOfCartDetails = cartDetailsService.customerCart(userId);
+			if(listOfCartDetails == null) {
+				throw new Exception("Cart Not found..");
+			}
 			opOrderItem.get().setCartDetail(
 					listOfCartDetails.stream().map(id -> id.getId()).map(Object::toString).toArray(String[]::new));
 			Long quantity = listOfCartDetails.stream().map(id -> id.getId()).count();
