@@ -55,7 +55,7 @@ public class OrderItemServiceImpl implements OrderItemService {
 		Optional<OrderItem> opOrderItem = orderItemRepository.findByCustomerAccount_Id(userId);
 		if (opOrderItem.isPresent()) {
 			List<CartDetail> listOfCartDetails = cartDetailsService.customerCart(userId);
-			if(listOfCartDetails == null) {
+			if(listOfCartDetails.size() == 0) {
 				throw new Exception("Cart Not found..");
 			}
 			opOrderItem.get().setCartDetail(
