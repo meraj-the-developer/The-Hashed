@@ -58,6 +58,8 @@ public class ProductServiceImpl implements ProductService {
 		p.setProductsStatus("Available");
 		p.setQuantity(15);
 		p.setWeight(45);
+		p.setBrand("PUMA");
+		p.setFabric("COTTON");
 		
 		ProductOption po = new ProductOption();
 		List<String> color = new ArrayList<String>();
@@ -96,6 +98,8 @@ public class ProductServiceImpl implements ProductService {
 		p2.setProductsStatus("Available");
 		p2.setQuantity(15);
 		p2.setWeight(45);
+		p2.setBrand("NIKE");
+		p2.setFabric("LINEN");
 		
 		ProductOption po2 = new ProductOption();
 		List<String> color2 = new ArrayList<String>();
@@ -148,6 +152,9 @@ public class ProductServiceImpl implements ProductService {
 		po1.setColor(color1);
 		po1.setSize(size1);
 		p1.setSizecoloroption(po1);
+
+		p1.setBrand("PUMA");
+		p1.setFabric("LINEN");
 		productRepo.save(p1);
 		listofProduct.add(p1);
 		
@@ -186,6 +193,9 @@ public class ProductServiceImpl implements ProductService {
 		po11.setColor(color11);
 		po11.setSize(size11);
 		p11.setSizecoloroption(po11);
+
+		p2.setBrand("PUMA");
+		p2.setFabric("COTTON");
 		productRepo.save(p11);
 		listofProduct.add(p11);
 		
