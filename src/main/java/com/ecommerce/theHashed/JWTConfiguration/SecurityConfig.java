@@ -95,7 +95,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 	                        "/**/*.css",
 	                        "/**/*.js")
 	                        .permitAll()
-	                    .antMatchers("/auth/**", "/oauth2/**", "/login/**", "/api/**", "/api/products/**", "/api/productById/**", "/api/productByBrand/**", "/api/productsByCollection/**", "/api/productsBySubCollection/**").permitAll()
+	                    .antMatchers("/auth/**", "/oauth2/**", "/login/**", "/api/**", "/hashedApi/products/**", "/hashedApi/productById/**", "/hashedApi/productByBrand/**", "/hashedApi/productsByCollection/**", "/hashedApi/productsBySubCollection/**").permitAll()
 	                        .antMatchers(HttpMethod.GET, "/api/status/**")
 	                        .permitAll()
 	                    .anyRequest()

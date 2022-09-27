@@ -15,7 +15,7 @@ import com.ecommerce.theHashed.model.Product;
 import com.ecommerce.theHashed.service.UserServices.ProductService;
 
 @RestController
-@RequestMapping("api")
+@RequestMapping("hashedApi")
 public class ProductController {
 	
 	@Autowired
